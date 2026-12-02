@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuratore Menu - Agriturismo La Gasparina</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (eleganza) e Inter (massima leggibilità) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F2',
+                        cream: '#F3ECE1',
+                        wine: {
+                            DEFAULT: '#6B1D2A',
+                            dark: '#4F141E',
+                            light: '#8C2B3B',
+                            soft: '#FDF2F4'
+                        },
+                        olive: {
+                            DEFAULT: '#4A5D23',
+                            light: '#647C32',
+                            soft: '#F2F5EC'
+                        },
+                        gold: {
+                            DEFAULT: '#B8860B',
+                            light: '#D4A373',
+                            soft: '#FCF8EE'
+                        },
+                        ink: '#2C2520'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Miglioramento scorrimento fluido e stile personalizzato minimo */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF7F2;
+            color: #2C2520;
+            padding-bottom: 100px; /* Spazio per la barra fissa in basso */
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-wine selection:text-white">
+
+    <!-- INTESTAZIONE -->
+    <header class="bg-wine text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-8 sm:py-10 text-center">
+            <p class="text-gold-light uppercase tracking-widest text-xs sm:text-sm font-semibold mb-2">
+                Montichiari (BS) &bull; Cucina Tipica Bresciana
+            </p>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                Agriturismo La Gasparina
+            </h1>
+            <p class="text-ivory/90 text-lg sm:text-xl font-normal max-w-2xl mx-auto">
+                Componi il tuo Menu da 35 € e inviacelo per la prenotazione
+            </p>
+        </div>
+    </header>
+
+    <!-- RIEPILOGO COSA È INCLUSO NEL MENU DA 35 € -->
+    <section class="max-w-4xl mx-auto px-4 -mt-5 relative z-10">
+        <div class="bg-white rounded-2xl shadow-lg border border-gold-light/40 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cream pb-4 mb-4">
+                <div>
+                    <span class="inline-block bg-gold-soft text-gold font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-1">
+                        Formula Completa
+                    </span>
+                    <h2 class="font-serif text-2xl font-bold text-wine">Il Menu da 35 € a persona include:</h2>
+                </div>
+                <div class="text-left sm:text-right">
+                    <span class="text-3xl font-bold text-wine">35 €</span>
+                    <span class="text-sm text-ink/70 block">a persona (adulto)</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-center">
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">🥗</div>
+                    <div class="text-sm font-semibold text-ink">Antipasti misti</div>
+                </div>
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">🍝</div>
+                    <div class="text-sm font-semibold text-ink">2 Primi Piatti</div>
+                </div>
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">🥩</div>
+                    <div class="text-sm font-semibold text-ink">1 Secondo Piatto</div>
+                </div>
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">🍨</div>
+                    <div class="text-sm font-semibold text-ink">1 Dolce</div>
+                </div>
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">🍷</div>
+                    <div class="text-sm font-semibold text-ink">Vino e Acqua</div>
+                </div>
+                <div class="bg-ivory rounded-xl p-3 border border-cream">
+                    <div class="text-xl mb-1">☕</div>
+                    <div class="text-sm font-semibold text-ink">Caffè</div>
+                </div>
+            </div>
+            <p class="text-xs sm:text-sm text-ink/75 mt-4 text-center">
+                È possibile aggiungere un <strong>3° primo piatto (+5 €/persona)</strong> e/o un <strong>2° secondo piatto (+10 €/persona)</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTENITORE PRINCIPALE DEL CONFIGURATORE -->
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- SEZIONE 1: DATI DELLA PRENOTAZIONE -->
+        <section id="sec-dati" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-9 h-9 rounded-full bg-wine text-white font-bold flex items-center justify-center text-lg shrink-0">1</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Dati della Prenotazione</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Nome e Cognome -->
+                <div>
+                    <label for="booking-name" class="block text-base font-semibold text-ink mb-2">
+                        Nome e Cognome <span class="text-wine">*</span>
+                    </label>
+                    <input type="text" id="booking-name" placeholder="Es. Mario Rossi"
+                        class="w-full rounded-xl border-2 border-cream bg-ivory/50 px-4 py-3 text-base text-ink focus:border-wine focus:bg-white focus:outline-none transition">
+                </div>
+
+                <!-- Data desiderata -->
+                <div>
+                    <label for="booking-date" class="block text-base font-semibold text-ink mb-2">
+                        Data desiderata
+                    </label>
+                    <input type="date" id="booking-date"
+                        class="w-full rounded-xl border-2 border-cream bg-ivory/50 px-4 py-3 text-base text-ink focus:border-wine focus:bg-white focus:outline-none transition">
+                </div>
+
+                <!-- Servizio: Pranzo / Cena -->
+                <div>
+                    <span class="block text-base font-semibold text-ink mb-2">Servizio</span>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-pranzo" onclick="setService('Pranzo')"
+                            class="py-3 px-4 rounded-xl border-2 font-semibold text-base transition flex items-center justify-center gap-2 border-wine bg-wine-soft text-wine">
+                            ☀️ Pranzo
+                        </button>
+                        <button type="button" id="btn-cena" onclick="setService('Cena')"
+                            class="py-3 px-4 rounded-xl border-2 font-semibold text-base transition flex items-center justify-center gap-2 border-cream bg-ivory/50 text-ink/70 hover:border-gold-light">
+                            🌙 Cena
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Numero di Adulti -->
+                <div>
+                    <span class="block text-base font-semibold text-ink mb-2">Numero di Adulti (Menu 35 €)</span>
+                    <div class="flex items-center justify-between bg-ivory/50 border-2 border-cream rounded-xl p-1.5">
+                        <button type="button" onclick="changeAdults(-1)" aria-label="Diminuisci adulti"
+                            class="w-12 h-11 rounded-lg bg-white border border-cream text-wine font-bold text-2xl flex items-center justify-center hover:bg-wine hover:text-white transition shadow-sm">
+                            −
+                        </button>
+                        <span id="adults-count" class="text-2xl font-bold text-ink px-4">2</span>
+                        <button type="button" onclick="changeAdults(1)" aria-label="Aumenta adulti"
+                            class="w-12 h-11 rounded-lg bg-white border border-cream text-wine font-bold text-2xl flex items-center justify-center hover:bg-wine hover:text-white transition shadow-sm">
+                            +
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: ANTIPASTI MISTI (INCLUSI) -->
+        <section id="sec-antipasti" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-olive text-white font-bold flex items-center justify-center text-lg shrink-0">2</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Antipasti Misti</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-olive-soft text-olive font-bold text-sm px-3.5 py-1.5 rounded-full border border-olive/20">
+                    ✓ Già inclusi nel menu
+                </span>
+            </div>
+
+            <div class="bg-olive-soft/60 border border-olive/20 rounded-xl p-5">
+                <p class="text-base text-ink/85 mb-3 font-medium">
+                    Il menu comprende il nostro ricco antipasto misto della casa con:
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base font-medium text-ink">
+                    <li class="flex items-center gap-2"><span class="text-olive font-bold">✓</span> Salumi Nostrani</li>
+                    <li class="flex items-center gap-2"><span class="text-olive font-bold">✓</span> Omelette al forno</li>
+                    <li class="flex items-center gap-2"><span class="text-olive font-bold">✓</span> Cuori di Carciofi</li>
+                    <li class="flex items-center gap-2"><span class="text-olive font-bold">✓</span> Giardiniera di verdura</li>
+                    <li class="flex items-center gap-2"><span class="text-olive font-bold">✓</span> Polenta con Lucanica</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: PRIMI PIATTI -->
+        <section id="sec-primi" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-wine text-white font-bold flex items-center justify-center text-lg shrink-0">3</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Primi Piatti</h2>
+                </div>
+                <!-- Indicatore dinamico Primi -->
+                <div id="primi-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-ivory text-ink border border-cream self-start sm:self-auto">
+                    Selezionati: 0 / 2 inclusi
+                </div>
+            </div>
+            <p class="text-base text-ink/75 mb-6">
+                Scegli <strong>2 primi piatti inclusi</strong> nel menu. Puoi aggiungerne un <strong>3° opzionale (+5 € a persona)</strong>.
+            </p>
+
+            <!-- Griglia card Primi generata via JS -->
+            <div id="primi-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SEZIONE 4: SECONDI PIATTI -->
+        <section id="sec-secondi" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-wine text-white font-bold flex items-center justify-center text-lg shrink-0">4</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Secondi Piatti</h2>
+                </div>
+                <!-- Indicatore dinamico Secondi -->
+                <div id="secondi-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-ivory text-ink border border-cream self-start sm:self-auto">
+                    Selezionati: 0 / 1 incluso
+                </div>
+            </div>
+            <p class="text-base text-ink/75 mb-6">
+                Scegli <strong>1 secondo piatto incluso</strong> nel menu. Puoi aggiungerne un <strong>2° opzionale (+10 € a persona)</strong>.
+            </p>
+
+            <!-- Griglia card Secondi generata via JS -->
+            <div id="secondi-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- SEZIONE 5: DOLCE (INCLUSO) -->
+        <section id="sec-dolci" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-wine text-white font-bold flex items-center justify-center text-lg shrink-0">5</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Dolce</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 bg-olive-soft text-olive font-bold text-sm px-3.5 py-1.5 rounded-full border border-olive/20 self-start sm:self-auto">
+                    1 incluso nel menu
+                </span>
+            </div>
+            <p class="text-base text-ink/75 mb-6">
+                Scegli il dolce incluso nel menu (oppure indica la preferenza principale per il tavolo).
+            </p>
+
+            <!-- Griglia card Dolci generata via JS -->
+            <div id="dolci-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+            <!-- Nota bevande incluse -->
+            <div class="mt-6 bg-gold-soft border border-gold-light/40 rounded-xl p-4 flex items-center gap-3">
+                <span class="text-2xl">🍷</span>
+                <p class="text-base font-medium text-ink">
+                    <strong>Inclusi nel menu</strong> anche <strong>Vino, Acqua e Caffè</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- SEZIONE 6: MENU BAMBINO -->
+        <section id="sec-bambini" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-gold text-white font-bold flex items-center justify-center text-lg shrink-0">6</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Menu Bambino</h2>
+                </div>
+                <span class="text-sm font-semibold text-ink/60 uppercase tracking-wider">Opzionale</span>
+            </div>
+            <p class="text-base text-ink/75 mb-6">
+                Aggiungi eventuali menu dedicati ai più piccoli indicando il numero di bambini.
+            </p>
+
+            <div id="bambini-container" class="space-y-3"></div>
+        </section>
+
+        <!-- SEZIONE 7: EXTRA E FRITTI -->
+        <section id="sec-extra" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-gold text-white font-bold flex items-center justify-center text-lg shrink-0">7</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Extra e Fritti a parte</h2>
+                </div>
+                <span class="text-sm font-semibold text-ink/60 uppercase tracking-wider">Opzionale</span>
+            </div>
+            <p class="text-base text-ink/75 mb-6">
+                Vuoi aggiungere qualche sfizio al centro tavola, formaggi o dolci extra? Indica il numero di porzioni.
+            </p>
+
+            <div id="extra-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- SEZIONE 8: NOTE E INTOLLERANZE -->
+        <section id="sec-note" class="bg-white rounded-2xl shadow-sm border border-cream p-5 sm:p-8">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-9 h-9 rounded-full bg-ink/80 text-white font-bold flex items-center justify-center text-lg shrink-0">8</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Note e Intolleranze</h2>
+            </div>
+            <label for="booking-notes" class="block text-base text-ink/75 mb-3">
+                Segnalaci eventuali allergie, intolleranze (es. senza glutine, senza lattosio), seggioloni o altre richieste particolari.
+            </label>
+            <textarea id="booking-notes" rows="3" placeholder="Scrivi qui eventuali note..."
+                class="w-full rounded-xl border-2 border-cream bg-ivory/50 px-4 py-3 text-base text-ink focus:border-wine focus:bg-white focus:outline-none transition"></textarea>
+        </section>
+
+        <!-- SEZIONE 9: RIEPILOGO COMPLETO E INVIO -->
+        <section id="sec-riepilogo" class="bg-white rounded-2xl shadow-lg border-2 border-wine/20 p-5 sm:p-8">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-wine mb-6 text-center">
+                Riepilogo del tuo Menu
+            </h2>
+
+            <!-- Box messaggi di validazione (nascosto di default) -->
+            <div id="validation-box" class="hidden mb-6 bg-red-50 border-2 border-red-300 text-red-900 rounded-xl p-4">
+                <div class="font-bold text-base mb-1 flex items-center gap-2">
+                    <span>⚠️</span> Controlla questi dettagli prima di inviare:
+                </div>
+                <ul id="validation-list" class="list-disc list-inside text-sm sm:text-base space-y-1"></ul>
+            </div>
+
+            <!-- Dettaglio prezzi live -->
+            <div class="bg-ivory rounded-xl p-5 border border-cream space-y-3 mb-6 text-base">
+                <div class="flex justify-between items-center">
+                    <span class="text-ink/80">Menu Adulto (<span id="sum-price-per-adult">35</span> € &times; <span id="sum-adults-qty">2</span>)</span>
+                    <span class="font-bold text-ink" id="sum-adults-total">70 €</span>
+                </div>
+                <div id="sum-extras-primi-note" class="hidden text-xs sm:text-sm text-wine font-medium pl-2 border-l-2 border-wine">
+                    Include +5 €/adulto per 3° primo piatto
+                </div>
+                <div id="sum-extras-secondi-note" class="hidden text-xs sm:text-sm text-wine font-medium pl-2 border-l-2 border-wine">
+                    Include +10 €/adulto per 2° secondo piatto
+                </div>
+
+                <div id="sum-kids-row" class="hidden flex justify-between items-center pt-2 border-t border-cream">
+                    <span class="text-ink/80">Subtotale Menu Bambino</span>
+                    <span class="font-bold text-ink" id="sum-kids-total">0 €</span>
+                </div>
+
+                <div id="sum-extra-row" class="hidden flex justify-between items-center pt-2 border-t border-cream">
+                    <span class="text-ink/80">Subtotale Extra e Fritti</span>
+                    <span class="font-bold text-ink" id="sum-extra-total">0 €</span>
+                </div>
+
+                <div class="flex justify-between items-center pt-3 border-t-2 border-gold-light/50 text-xl sm:text-2xl font-bold text-wine">
+                    <span>Totale indicativo</span>
+                    <span id="sum-grand-total">70 €</span>
+                </div>
+            </div>
+
+            <!-- Anteprima testuale compatta delle scelte -->
+            <div id="live-choices-preview" class="mb-6 bg-white border border-cream rounded-xl p-4 text-sm sm:text-base text-ink/85 space-y-1.5">
+                <!-- Popolato da JS -->
+            </div>
+
+            <!-- Pulsanti di invio -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="handleSend('whatsapp')"
+                    class="w-full py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-lg shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>💬</span> Invia su WhatsApp
+                </button>
+                <button type="button" onclick="handleSend('email')"
+                    class="w-full py-4 px-5 rounded-xl bg-wine hover:bg-wine-dark text-white font-bold text-lg shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>✉️</span> Invia via Email
+                </button>
+                <button type="button" id="btn-copy" onclick="handleSend('copy')"
+                    class="w-full py-4 px-5 rounded-xl bg-white hover:bg-ivory text-ink border-2 border-ink/25 font-bold text-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📋</span> Copia Riepilogo
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER CON CONTATTI -->
+    <footer class="bg-ink text-ivory/85 py-8 px-4 text-center text-sm sm:text-base mt-8">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-serif text-xl text-white font-bold">Agriturismo La Gasparina</p>
+            <p>Via Franche, 22 - 25018 Montichiari (BS)</p>
+            <p class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                <span>Tel. <a href="tel:030964277" class="underline hover:text-gold-light">030-964277</a></span>
+                <span>Cell. <a href="tel:3389522659" class="underline hover:text-gold-light">338-9522659</a></span>
+            </p>
+            <p>
+                <a href="https://www.agriturismo-la-gasparina.online" target="_blank" rel="noopener" class="text-gold-light underline hover:text-white">
+                    www.agriturismo-la-gasparina.online
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- BARRA FISSA IN BASSO (LIVE TOTAL) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-wine/20 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <div>
+                <div class="text-xs sm:text-sm text-ink/70 font-medium">
+                    Totale indicativo (<span id="bar-adults">2</span> adulti)
+                </div>
+                <div class="text-xl sm:text-2xl font-bold text-wine leading-tight" id="bar-total">
+                    70 €
+                </div>
+            </div>
+            <a href="#sec-riepilogo"
+                class="bg-wine hover:bg-wine-dark text-white font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow transition shrink-0">
+                Vai all'invio ↓
+            </a>
+        </div>
+    </div>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // DATI DEL MENU
+        // ==========================================
+        const PRIMI_DATA = [
+            { id: 'pennette', name: 'Pennette alla Gasparina', desc: 'Pancetta dolce, salata, tuorlo', bookingOnly: false },
+            { id: 'tortelli', name: 'Tortelli di Zucca al burro fuso', desc: '', bookingOnly: false },
+            { id: 'bigoli', name: 'Bigoli', desc: 'Scegli il condimento', bookingOnly: false, variants: ['Al gorgonzola', 'Al pomodoro'] },
+            { id: 'tagliatelle', name: "Tagliatelle allo stracotto d'asino", desc: '', bookingOnly: false },
+            { id: 'maltagliati', name: 'Maltagliati Speck e Provola', desc: '', bookingOnly: false },
+            { id: 'crespelle', name: 'Crespelle', desc: 'Scegli il ripieno', bookingOnly: true, variants: ['Funghi', 'Asparagi', 'Prosciutto e Fontina'] },
+            { id: 'risotti', name: 'Risotti', desc: 'Scegli il gusto', bookingOnly: false, variants: ['Salamella', 'Funghi', 'Asparagi', 'Limone', 'Zucca'] },
+            { id: 'casoncelli', name: 'Casoncelli di Longhena al burro fuso', desc: '', bookingOnly: false },
+            { id: 'malfatti', name: 'Malfatti al burro fuso', desc: '', bookingOnly: false }
+        ];
+
+        const SECONDI_DATA = [
+            { id: 'tagliata', name: 'Tagliata', desc: 'Scegli il tipo di carne', bookingOnly: false, variants: ['Manzo', 'Cavallo'] },
+            { id: 'grigliata', name: 'Grigliata', desc: 'Salamina, bistecca di manzo, coscia di pollo disossata', bookingOnly: false },
+            { id: 'stracotto', name: 'Stracotto con polenta', desc: '', bookingOnly: false },
+            { id: 'arrotolato', name: 'Arrotolato due sapori', desc: '', bookingOnly: true },
+            { id: 'brasato', name: 'Brasato con polenta', desc: '', bookingOnly: true },
+            { id: 'spiedini', name: 'Spiedini alla brace di Angus', desc: '', bookingOnly: false },
+            { id: 'faraona', name: 'Faraona al forno', desc: '', bookingOnly: true },
+            { id: 'spiedo', name: 'Spiedo', desc: '', bookingOnly: true }
+        ];
+
+        const DOLCI_DATA = [
+            { id: 'bacio', name: 'Semifreddo bacio' },
+            { id: 'meringa', name: 'Semifreddo meringa' },
+            { id: 'sorbetto', name: 'Sorbetto al limone' },
+            { id: 'gelato', name: 'Gelato con frutti di bosco' }
+        ];
+
+        const BAMBINI_DATA = [
+            { id: 'pasta', name: 'Pasta', price: 5 },
+            { id: 'cotoletta', name: 'Pasta + cotoletta + patatine', price: 15 },
+            { id: 'completo', name: 'Pasta + cotoletta + patatine + dolce', price: 18 }
+        ];
+
+        const EXTRA_DATA = [
+            { id: 'olive', name: 'Olive ascolane', price: 5 },
+            { id: 'mozzarelle', name: 'Mozzarelle', price: 5 },
+            { id: 'verdure', name: 'Verdure pastellate', price: 5 },
+            { id: 'formaggi', name: 'Formaggi misti', price: 6 },
+            { id: 'macedonia', name: 'Macedonia con gelato', price: 5 },
+            { id: 'gelato_extra', name: 'Gelato con frutti di bosco extra', price: 4 },
+            { id: 'sorbetto_extra', name: 'Sorbetto al limone extra', price: 4 }
+        ];
+
+        // ==========================================
+        // STATO DELL'APPLICAZIONE
+        // ==========================================
+        const state = {
+            service: 'Pranzo',
+            adults: 2,
+            selectedPrimi: [],     // array di id (max 3)
+            selectedSecondi: [],   // array di id (max 2)
+            variants: {},          // { itemId: 'Variante scelta' }
+            selectedDolce: null,   // id del dolce
+            kids: { pasta: 0, cotoletta: 0, completo: 0 },
+            extras: { olive: 0, mozzarelle: 0, verdure: 0, formaggi: 0, macedonia: 0, gelato_extra: 0, sorbetto_extra: 0 }
+        };
+
+        // ==========================================
+        // FUNZIONI DI INTERAZIONE
+        // ==========================================
+        function setService(srv) {
+            state.service = srv;
+            const btnP = document.getElementById('btn-pranzo');
+            const btnC = document.getElementById('btn-cena');
+            const activeCls = 'border-wine bg-wine-soft text-wine';
+            const inactiveCls = 'border-cream bg-ivory/50 text-ink/70 hover:border-gold-light';
+
+            btnP.className = `py-3 px-4 rounded-xl border-2 font-semibold text-base transition flex items-center justify-center gap-2 ${srv === 'Pranzo' ? activeCls : inactiveCls}`;
+            btnC.className = `py-3 px-4 rounded-xl border-2 font-semibold text-base transition flex items-center justify-center gap-2 ${srv === 'Cena' ? activeCls : inactiveCls}`;
+            updateSummary();
+        }
+
+        function changeAdults(delta) {
+            state.adults = Math.max(1, state.adults + delta);
+            document.getElementById('adults-count').textContent = state.adults;
+            updateSummary();
+        }
+
+        function togglePrimo(id) {
+            const idx = state.selectedPrimi.indexOf(id);
+            if (idx > -1) {
+                state.selectedPrimi.splice(idx, 1);
+                delete state.variants[id];
+            } else {
+                if (state.selectedPrimi.length >= 3) return;
+                state.selectedPrimi.push(id);
+            }
+            renderPrimi();
+            updateSummary();
+        }
+
+        function toggleSecondo(id) {
+            const idx = state.selectedSecondi.indexOf(id);
+            if (idx > -1) {
+                state.selectedSecondi.splice(idx, 1);
+                delete state.variants[id];
+            } else {
+                if (state.selectedSecondi.length >= 2) return;
+                state.selectedSecondi.push(id);
+            }
+            renderSecondi();
+            updateSummary();
+        }
+
+        function selectVariant(event, itemId, variantName) {
+            event.stopPropagation(); // Evita di deselezionare la card
+            state.variants[itemId] = variantName;
+            renderPrimi();
+            renderSecondi();
+            updateSummary();
+        }
+
+        function selectDolce(id) {
+            state.selectedDolce = (state.selectedDolce === id) ? null : id;
+            renderDolci();
+            updateSummary();
+        }
+
+        function changeCounter(type, id, delta) {
+            state[type][id] = Math.max(0, state[type][id] + delta);
+            if (type === 'kids') renderBambini();
+            if (type === 'extras') renderExtra();
+            updateSummary();
+        }
+
+        // ==========================================
+        // RENDERING DELLE SEZIONI
+        // ==========================================
+        function renderDishCard(item, isSelected, isDisabled, toggleFn) {
+            const chosenVariant = state.variants[item.id] || '';
+            const cardBase = 'rounded-xl border-2 p-4 transition select-none flex flex-col justify-between';
+            let cardStyle = 'border-cream bg-ivory/40 hover:border-gold-light cursor-pointer';
+            if (isSelected) {
+                cardStyle = 'border-wine bg-wine-soft/60 shadow-sm cursor-pointer';
+            } else if (isDisabled) {
+                cardStyle = 'border-cream bg-gray-100/70 opacity-50 cursor-not-allowed';
+            }
+
+            let variantsHtml = '';
+            if (isSelected && item.variants) {
+                const buttons = item.variants.map(v => {
+                    const isVarSelected = chosenVariant === v;
+                    const vCls = isVarSelected
+                        ? 'bg-wine text-white border-wine font-semibold'
+                        : 'bg-white text-ink border-cream hover:border-wine/50';
+                    return `<button type="button" onclick="selectVariant(event, '${item.id}', '${v.replace(/'/g, "\\'")}')"
+                        class="px-3 py-1.5 rounded-lg border text-sm transition cursor-pointer">${v}</button>`;
+                }).join('');
+
+                variantsHtml = `
+                    <div class="mt-3 pt-3 border-t border-wine/15" onclick="event.stopPropagation()">
+                        <p class="text-xs font-bold uppercase tracking-wider ${chosenVariant ? 'text-olive' : 'text-wine'} mb-2">
+                            ${chosenVariant ? '✓ Variante scelta:' : 'Scegli variante (obbligatorio):'}
+                        </p>
+                        <div class="flex flex-wrap gap-2">${buttons}</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div onclick="${isDisabled ? '' : `${toggleFn}('${item.id}')`}" class="${cardBase} ${cardStyle}">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-bold text-lg text-ink leading-snug">${item.name}</h3>
+                            <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${isSelected ? 'bg-wine border-wine text-white' : 'border-ink/30 bg-white'}">
+                                ${isSelected ? '✓' : ''}
+                            </span>
+                        </div>
+                        ${item.desc ? `<p class="text-sm text-ink/70 mt-1">${item.desc}</p>` : ''}
+                        ${item.bookingOnly ? `<span class="inline-block mt-2 bg-gold-soft text-gold border border-gold-light/40 text-xs font-bold px-2.5 py-0.5 rounded-full">📅 Solo su prenotazione</span>` : ''}
+                    </div>
+                    ${variantsHtml}
+                </div>
+            `;
+        }
+
+        function renderPrimi() {
+            const count = state.selectedPrimi.length;
+            const badge = document.getElementById('primi-badge');
+            if (count < 2) {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-ivory text-ink border border-cream self-start sm:self-auto';
+                badge.textContent = `Selezionati: ${count} / 2 inclusi`;
+            } else if (count === 2) {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-olive-soft text-olive border border-olive/30 self-start sm:self-auto';
+                badge.textContent = `✓ Selezionati: 2 / 2 inclusi`;
+            } else {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-wine text-white self-start sm:self-auto';
+                badge.textContent = `+5 € / adulto (3° primo aggiunto)`;
+            }
+
+            const container = document.getElementById('primi-container');
+            container.innerHTML = PRIMI_DATA.map(item => {
+                const isSelected = state.selectedPrimi.includes(item.id);
+                const isDisabled = !isSelected && count >= 3;
+                return renderDishCard(item, isSelected, isDisabled, 'togglePrimo');
+            }).join('');
+        }
+
+        function renderSecondi() {
+            const count = state.selectedSecondi.length;
+            const badge = document.getElementById('secondi-badge');
+            if (count === 0) {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-ivory text-ink border border-cream self-start sm:self-auto';
+                badge.textContent = `Selezionati: 0 / 1 incluso`;
+            } else if (count === 1) {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-olive-soft text-olive border border-olive/30 self-start sm:self-auto';
+                badge.textContent = `✓ Selezionati: 1 / 1 incluso`;
+            } else {
+                badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-wine text-white self-start sm:self-auto';
+                badge.textContent = `+10 € / adulto (2° secondo aggiunto)`;
+            }
+
+            const container = document.getElementById('secondi-container');
+            container.innerHTML = SECONDI_DATA.map(item => {
+                const isSelected = state.selectedSecondi.includes(item.id);
+                const isDisabled = !isSelected && count >= 2;
+                return renderDishCard(item, isSelected, isDisabled, 'toggleSecondo');
+            }).join('');
+        }
+
+        function renderDolci() {
+            const container = document.getElementById('dolci-container');
+            container.innerHTML = DOLCI_DATA.map(item => {
+                const isSelected = state.selectedDolce === item.id;
+                const style = isSelected
+                    ? 'border-wine bg-wine-soft/60 shadow-sm'
+                    : 'border-cream bg-ivory/40 hover:border-gold-light';
+                return `
+                    <div onclick="selectDolce('${item.id}')" class="rounded-xl border-2 p-4 transition cursor-pointer flex items-center justify-between gap-3 ${style}">
+                        <span class="font-bold text-lg text-ink">${item.name}</span>
+                        <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'bg-wine border-wine text-white' : 'border-ink/30 bg-white'}">
+                            ${isSelected ? '✓' : ''}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCounterRow(item, qty, type) {
+            const activeBorder = qty > 0 ? 'border-gold bg-gold-soft/40' : 'border-cream bg-ivory/40';
+            return `
+                <div class="rounded-xl border-2 p-4 flex items-center justify-between gap-3 transition ${activeBorder}">
+                    <div>
+                        <div class="font-bold text-base sm:text-lg text-ink">${item.name}</div>
+                        <div class="text-sm font-semibold text-wine">${item.price} €</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="changeCounter('${type}', '${item.id}', -1)"
+                            class="w-10 h-10 rounded-lg bg-white border border-cream text-wine font-bold text-xl flex items-center justify-center hover:bg-wine hover:text-white transition">
+                            −
+                        </button>
+                        <span class="w-7 text-center font-bold text-lg text-ink">${qty}</span>
+                        <button type="button" onclick="changeCounter('${type}', '${item.id}', 1)"
+                            class="w-10 h-10 rounded-lg bg-white border border-cream text-wine font-bold text-xl flex items-center justify-center hover:bg-wine hover:text-white transition">
+                            +
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBambini() {
+            document.getElementById('bambini-container').innerHTML =
+                BAMBINI_DATA.map(item => renderCounterRow(item, state.kids[item.id], 'kids')).join('');
+        }
+
+        function renderExtra() {
+            document.getElementById('extra-container').innerHTML =
+                EXTRA_DATA.map(item => renderCounterRow(item, state.extras[item.id], 'extras')).join('');
+        }
+
+        // ==========================================
+        // CALCOLO PREZZI E AGGIORNAMENTO RIEPILOGO
+        // ==========================================
+        function calculateTotals() {
+            const extraPrimo = state.selectedPrimi.length === 3 ? 5 : 0;
+            const extraSecondo = state.selectedSecondi.length === 2 ? 10 : 0;
+            const pricePerAdult = 35 + extraPrimo + extraSecondo;
+            const adultsTotal = pricePerAdult * state.adults;
+
+            let kidsTotal = 0;
+            BAMBINI_DATA.forEach(k => { kidsTotal += state.kids[k.id] * k.price; });
+
+            let extrasTotal = 0;
+            EXTRA_DATA.forEach(e => { extrasTotal += state.extras[e.id] * e.price; });
+
+            const grandTotal = adultsTotal + kidsTotal + extrasTotal;
+
+            return { extraPrimo, extraSecondo, pricePerAdult, adultsTotal, kidsTotal, extrasTotal, grandTotal };
+        }
+
+        function updateSummary() {
+            const t = calculateTotals();
+
+            // Aggiorna box riepilogo
+            document.getElementById('sum-price-per-adult').textContent = t.pricePerAdult;
+            document.getElementById('sum-adults-qty').textContent = state.adults;
+            document.getElementById('sum-adults-total').textContent = `${t.adultsTotal} €`;
+
+            document.getElementById('sum-extras-primi-note').classList.toggle('hidden', t.extraPrimo === 0);
+            document.getElementById('sum-extras-secondi-note').classList.toggle('hidden', t.extraSecondo === 0);
+
+            const kidsRow = document.getElementById('sum-kids-row');
+            kidsRow.classList.toggle('hidden', t.kidsTotal === 0);
+            document.getElementById('sum-kids-total').textContent = `${t.kidsTotal} €`;
+
+            const extraRow = document.getElementById('sum-extra-row');
+            extraRow.classList.toggle('hidden', t.extrasTotal === 0);
+            document.getElementById('sum-extra-total').textContent = `${t.extrasTotal} €`;
+
+            document.getElementById('sum-grand-total').textContent = `${t.grandTotal} €`;
+
+            // Aggiorna barra fissa in basso
+            document.getElementById('bar-adults').textContent = state.adults;
+            document.getElementById('bar-total').textContent = `${t.grandTotal} €`;
+
+            // Aggiorna anteprima testuale delle scelte
+            const primiNames = state.selectedPrimi.map(id => {
+                const item = PRIMI_DATA.find(p => p.id === id);
+                const v = state.variants[id] ? ` (${state.variants[id]})` : '';
+                return `${item.name}${v}`;
+            });
+            const secondiNames = state.selectedSecondi.map(id => {
+                const item = SECONDI_DATA.find(s => s.id === id);
+                const v = state.variants[id] ? ` (${state.variants[id]})` : '';
+                return `${item.name}${v}`;
+            });
+            const dolceObj = DOLCI_DATA.find(d => d.id === state.selectedDolce);
+
+            document.getElementById('live-choices-preview').innerHTML = `
+                <div><strong>Primi:</strong> ${primiNames.length ? primiNames.join(', ') : '<span class="text-ink/40">Nessuno selezionato</span>'}</div>
+                <div><strong>Secondi:</strong> ${secondiNames.length ? secondiNames.join(', ') : '<span class="text-ink/40">Nessuno selezionato</span>'}</div>
+                <div><strong>Dolce:</strong> ${dolceObj ? dolceObj.name : '<span class="text-ink/40">Da scegliere</span>'}</div>
+            `;
+        }
+
+        // ==========================================
+        // VALIDAZIONE E GENERAZIONE MESSAGGIO
+        // ==========================================
+        function validateForm() {
+            const errors = [];
+            const name = document.getElementById('booking-name').value.trim();
+
+            if (!name) {
+                errors.push('Inserisci il tuo Nome e Cognome nella Sezione 1.');
+            }
+            if (state.selectedPrimi.length < 2) {
+                errors.push('Seleziona almeno 2 Primi Piatti (inclusi nel menu).');
+            }
+            state.selectedPrimi.forEach(id => {
+                const item = PRIMI_DATA.find(p => p.id === id);
+                if (item.variants && !state.variants[id]) {
+                    errors.push(`Scegli la variante per il primo piatto: ${item.name}.`);
+                }
+            });
+            if (state.selectedSecondi.length < 1) {
+                errors.push('Seleziona almeno 1 Secondo Piatto (incluso nel menu).');
+            }
+            state.selectedSecondi.forEach(id => {
+                const item = SECONDI_DATA.find(s => s.id === id);
+                if (item.variants && !state.variants[id]) {
+                    errors.push(`Scegli la variante per il secondo piatto: ${item.name}.`);
+                }
+            });
+
+            const box = document.getElementById('validation-box');
+            const list = document.getElementById('validation-list');
+
+            if (errors.length > 0) {
+                list.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+                box.classList.remove('hidden');
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return false;
+            } else {
+                box.classList.add('hidden');
+                return true;
+            }
+        }
+
+        function buildMessageText() {
+            const name = document.getElementById('booking-name').value.trim();
+            const rawDate = document.getElementById('booking-date').value;
+            const formattedDate = rawDate ? rawDate.split('-').reverse().join('/') : 'Da concordare';
+            const notes = document.getElementById('booking-notes').value.trim();
+            const t = calculateTotals();
+
+            let msg = `🍽️ *RICHIESTA MENU - AGRITURISMO LA GASPARINA*\n\n`;
+            msg += `👤 *Nome:* ${name}\n`;
+            msg += `📅 *Data:* ${formattedDate} (${state.service})\n`;
+            msg += `👥 *Adulti:* ${state.adults}\n\n`;
+
+            msg += `🥗 *ANTIPASTI MISTI:* Inclusi\n\n`;
+
+            msg += `🍝 *PRIMI PIATTI:*\n`;
+            state.selectedPrimi.forEach(id => {
+                const item = PRIMI_DATA.find(p => p.id === id);
+                const v = state.variants[id] ? ` - ${state.variants[id]}` : '';
+                const b = item.bookingOnly ? ' (su prenotazione)' : '';
+                msg += `• ${item.name}${v}${b}\n`;
+            });
+            msg += `\n`;
+
+            msg += `🥩 *SECONDI PIATTI:*\n`;
+            state.selectedSecondi.forEach(id => {
+                const item = SECONDI_DATA.find(s => s.id === id);
+                const v = state.variants[id] ? ` - ${state.variants[id]}` : '';
+                const b = item.bookingOnly ? ' (su prenotazione)' : '';
+                msg += `• ${item.name}${v}${b}\n`;
+            });
+            msg += `\n`;
+
+            const dolceObj = DOLCI_DATA.find(d => d.id === state.selectedDolce);
+            msg += `🍨 *DOLCE:* ${dolceObj ? dolceObj.name : 'Da definire al tavolo'}\n`;
+            msg += `🍷 *Vino, Acqua e Caffè:* Inclusi\n`;
+
+            // Menu Bambino
+            const chosenKids = BAMBINI_DATA.filter(k => state.kids[k.id] > 0);
+            if (chosenKids.length > 0) {
+                msg += `\n👶 *MENU BAMBINO:*\n`;
+                chosenKids.forEach(k => {
+                    msg += `• ${state.kids[k.id]}x ${k.name} (${k.price * state.kids[k.id]} €)\n`;
+                });
+            }
+
+            // Extra
+            const chosenExtras = EXTRA_DATA.filter(e => state.extras[e.id] > 0);
+            if (chosenExtras.length > 0) {
+                msg += `\n🧀 *EXTRA E FRITTI:*\n`;
+                chosenExtras.forEach(e => {
+                    msg += `• ${state.extras[e.id]}x ${e.name} (${e.price * state.extras[e.id]} €)\n`;
+                });
+            }
+
+            if (notes) {
+                msg += `\n📝 *NOTE / INTOLLERANZE:*\n${notes}\n`;
+            }
+
+            msg += `\n💶 *RIEPILOGO INDICATIVO:*\n`;
+            msg += `• Adulti: ${state.adults} x ${t.pricePerAdult} € = ${t.adultsTotal} €\n`;
+            if (t.kidsTotal > 0) msg += `• Menu Bambino: ${t.kidsTotal} €\n`;
+            if (t.extrasTotal > 0) msg += `• Extra: ${t.extrasTotal} €\n`;
+            msg += `*TOTALE INDICATIVO: ${t.grandTotal} €*`;
+
+            return msg;
+        }
+
+        function handleSend(method) {
+            if (!validateForm()) return;
+
+            const text = buildMessageText();
+
+            if (method === 'whatsapp') {
+                const url = `https://wa.me/393381480024?text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+            } else if (method === 'email') {
+                const subject = encodeURIComponent('Richiesta Menu - Agriturismo La Gasparina');
+                const body = encodeURIComponent(text.replace(/\*/g, ''));
+                window.location.href = `mailto:agriturismolagasparina@gmail.com?subject=${subject}&body=${body}`;
+            } else if (method === 'copy') {
+                // Copia compatibile con iFrame tramite textarea temporanea ed execCommand
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text.replace(/\*/g, '');
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    const btn = document.getElementById('btn-copy');
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '<span>✓</span> Copiato!';
+                    btn.classList.add('bg-olive-soft', 'text-olive', 'border-olive');
+                    setTimeout(() => {
+                        btn.innerHTML = original;
+                        btn.classList.remove('bg-olive-soft', 'text-olive', 'border-olive');
+                    }, 2500);
+                } catch (err) {
+                    console.error('Errore copia negli appunti', err);
+                }
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        // ==========================================
+        // INIZIALIZZAZIONE
+        // ==========================================
+        window.onload = function () {
+            renderPrimi();
+            renderSecondi();
+            renderDolci();
+            renderBambini();
+            renderExtra();
+            updateSummary();
+        };
+    </script>
+</body>
+</html>
